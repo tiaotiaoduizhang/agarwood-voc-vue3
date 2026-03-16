@@ -1,0 +1,8 @@
+packages:
+  # 指定根目录直接子目录中的包
+  - 'voc-editor'
+  - 'voc-client'
+  - 'voc-portal'
+  - 'voc-ai'
+  # components/ 子目录中的所有包
+  - 'packages/**'
