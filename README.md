@@ -151,7 +151,7 @@ Prettier 统一代码格式化 代码换行、引号、分号、逗号、对象�
 # Nuxt 4
 
 中文官网：https://nuxtjs.org.cn/
-
+英文官网：https://nuxt.com/  （中文网搜不到pinia的用法）
 - 服务端渲染（SSR）
   服务端渲染，减少浏览器执行js压力，首屏加载速度更快，服务器渲染直接返回HTML，提示SEO优化。
 - 文件系统路由
@@ -180,11 +180,35 @@ Prettier 统一代码格式化 代码换行、引号、分号、逗号、对象�
   @agarwood-voc-vue3/voc-portal 对应子包的name
 - 启动指令：pnpm portal:dev
 
-3. 布局  
+3. 创建了空白的布局和页面文件
    ├── app/
-       ├── layouts/        # 布局文件
-       │   ├── default.vue # 默认布局文件
-       ├── pages/          # 页面文件
-           ├── index.vue   # 首页
-           ├── demo.vue    # 演示页
-app/app.vue：入口 Vue 文件
+     ├── layouts/        # 布局文件
+     │   ├── default.vue # 默认布局文件
+     ├── pages/          # 页面文件
+     ├── index.vue   # 首页
+   ├── demo.vue   # 演示页
+   app/app.vue：入口 Vue 文件
+
+4. 集成unocss和pina初始化样式构架
+ # UnoCSS：
+- 安装依赖：在根目录使用：
+  pnpm --filter=@agarwood-voc-vue3/voc-portal add @unocss/nuxt unocss -D
+- 配置unocss
+  网站：https://unocss.dev/presets/wind4
+  创建uno.config.ts文件夹，适配 Tailwind4 CSS 的轻量预设，transformerDirectives，transformerVariantGroup
+
+- nuxt.config.ts添加 UnoCSS 模块 @unocss/nuxt
+
+疑问点：Unocss和taiwais哪个好
+unocss作为几款原子框架的超集，且配置比较灵活，作者也是vite的开发者之一
+
+# pinia
+链接：https://pinia.vuejs.org/zh/ssr/nuxt.html
+- 安装 Pinia 及其 Nuxt 模块、持久化插件
+  持久化链接：https://prazdevs.github.io/pinia-plugin-persistedstate/frameworks/nuxt.html
+  pnpm --filter=@agarwood-voc-vue3/voc-portal add pinia pinia-plugin-persistedstate
+  pnpm --filter=@agarwood-voc-vue3/voc-portal add -D @pinia/nuxt
+
+# scss样式预处理器
+ - 复制通用模板assets/scss 整个目录
+ - Nuxt 引入scss，nuxt.config.ts 添加 SCSS 入口文件
